@@ -40,7 +40,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
-          REPO: ${{ github.repository_owner }}/mk9-nx
+          REPO: Thorhax/mk9-nx
         run: gh release download $TAG --repo "$REPO" --pattern 'mk9.nro' --dir release --clobber
 
       - name: Check it against the list of builds
