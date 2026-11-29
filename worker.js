@@ -127,7 +127,7 @@ const quiet = () => ({ print: () => {}, printErr: () => {} });
 // time. 1.0.4: kind 'uam' compiles the shader cache's variants on the same workers (6,150 since 1.0.6: about 2 minutes on 8).
 const BATCH = 32;
 function workerPool(kind = 'glsl') {
-  const count = Math.max(1, Math.min(8, (self.navigator?.hardwareConcurrency || 4) - 1));
+  const count = 1;
   return async (jobs, passes, done) => {
     const workers = Array.from({ length: count }, () => new Worker('./deko3d_worker.js', { type: 'module' }));
     let next = 0;
